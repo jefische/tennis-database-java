@@ -10,6 +10,7 @@ import MatchView from "./pages/MatchView";
 // import Draws from "./pages/Draws";
 import FAQ from "./pages/FAQ";
 import Profile from "./pages/Profile";
+import PlayersProto from "./pages/prototype/PlayersProto"; // PROTOTYPE — remove when done
 import Navbar from "./components/Navbar";
 import { NavbarProps } from "@/types";
 import { useStore } from "./hooks/useStore";
@@ -60,6 +61,7 @@ export default function App() {
 						{/* <Route path="/draws" element={<Draws />} /> */}
 						<Route path="/faq" element={<FAQ />} />
 						<Route path="/profile" element={<Profile />} />
+						<Route path="/proto/players" element={<PlayersProto />} />
 					</Route>
 				</Routes>
 			</BrowserRouter>
