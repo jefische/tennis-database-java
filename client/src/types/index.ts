@@ -218,3 +218,47 @@ export interface NavbarProps {
 	darkMode: boolean;
 	setDarkMode: (option: boolean) => void;
 }
+
+// ---------- Players & shots (GET /api/players, /api/players/{slug}, /api/shots) ----------
+
+export type ShotType = "forehand" | "backhand" | "serve" | "volley";
+/** Tabs on the players page: the stroke types plus practice sessions. */
+export type ShotTab = ShotType | "practice";
+
+export interface Player {
+	slug: string;
+	firstName: string;
+	lastName: string;
+	country: string | null;
+	tour: "ATP" | "WTA" | null;
+	hand: "right" | "left" | null;
+	serve: "platform" | "pinpoint" | null;
+	forehand: string | null;
+	backhand: "one-handed" | "two-handed" | null;
+	/** Filename only; see playerImage() */
+	imageId: string | null;
+	careerStatus: "active" | "injured" | "retired";
+	/** Active shots per type, e.g. { forehand: 3, practice: 5 } */
+	shotCounts: Partial<Record<ShotTab, number>>;
+}
+
+export interface Shot {
+	id: number;
+	youtubeId: string;
+	type: ShotTab;
+	/** Strokes: e.g. "topspin", "one-handed". Practice: "practice-set" | "hitting" */
+	subtype: string | null;
+	/** Practice: surface (hard | clay | grass) */
+	variant: string | null;
+	title: string | null;
+	videoSpeed: "slow" | "normal" | null;
+	/** Lowest plays first; null sorts last */
+	sortOrder: number | null;
+	playerSlug: string;
+	playerName: string;
+}
+
+export interface PlayerDetail {
+	player: Player;
+	shots: Shot[];
+}

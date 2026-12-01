@@ -15,11 +15,11 @@ type playerData = {
 export const PLAYERS: playerData[] = [
 	{
 		name: "Roger Federer",
-		slug: "federer",
+		slug: "roger-federer",
 		// image: "https://img.youtube.com/vi/pRYJHxmZdQE/0.jpg",
 		// image: "./bgs/player_cards/Federer.webp",
-		// image: "./bgs/player_cards/federer/Federer_v2m.jpg",
-		image: "./bgs/player_cards/federer/Federer_v3.png",
+		// image: "./bgs/player_cards/roger-federer/Federer_v2m.jpg",
+		image: "./bgs/player_cards/roger-federer/Federer_v3.png",
 		// image: "https://www.gettyimages.com/detail/818056428",
 		shots: ["Forehand", "Backhand", "Platform Serve", "Volley"],
 		filters: ["ATP", "Platform Serve", "One-handed backhand"],
@@ -30,10 +30,10 @@ export const PLAYERS: playerData[] = [
 	},
 	{
 		name: "Rafael Nadal",
-		slug: "nadal",
-		// image: "./bgs/player_cards/nadal/Nadal.webp",
-		// image: "./bgs/player_cards/nadal/Nadal_v2.png",
-		image: "./bgs/player_cards/nadal/Nadal_v3.png",
+		slug: "rafael-nadal",
+		// image: "./bgs/player_cards/rafael-nadal/Nadal.webp",
+		// image: "./bgs/player_cards/rafael-nadal/Nadal_v2.png",
+		image: "./bgs/player_cards/rafael-nadal/Nadal_v3.png",
 		shots: ["Forehand", "Backhand", "Serve", "Return"],
 		filters: ["ATP", "Left handed", "Pinpoint Serve"],
 		hand: "left",
@@ -43,11 +43,11 @@ export const PLAYERS: playerData[] = [
 	},
 	{
 		name: "Stan Wawrinka",
-		slug: "wawrinka",
+		slug: "stan-wawrinka",
 		// image: "https://img.youtube.com/vi/xOhLAbf_EAI/0.jpg",
 		// image: "https://img.youtube.com/vi/Dyj1Id6HDJ0/0.jpg",
-		// image: "./bgs/player_cards/wawrinka/Wawrinka.webp",
-		image: "./bgs/player_cards/wawrinka/Wawrinka_v3.JPG",
+		// image: "./bgs/player_cards/stan-wawrinka/Wawrinka.webp",
+		image: "./bgs/player_cards/stan-wawrinka/Wawrinka_v3.JPG",
 		shots: ["Forehand", "Backhand", "Pinpoint Serve"],
 		filters: ["ATP", "Pinpoint Serve", "One-handed backhand"],
 		hand: "right",
@@ -57,9 +57,9 @@ export const PLAYERS: playerData[] = [
 	},
 	{
 		name: "Serena Williams",
-		slug: "swilliams",
-		// image: "./bgs/player_cards/williams/SWilliams.webp",
-		image: "./bgs/player_cards/williams/SWilliams_v3.JPG",
+		slug: "serena-williams",
+		// image: "./bgs/player_cards/serena-williams/SWilliams.webp",
+		image: "./bgs/player_cards/serena-williams/SWilliams_v3.JPG",
 		shots: ["Forehand", "Backhand", "Serve", "Volley"],
 		filters: ["WTA", "Pinpoint Serve"],
 		hand: "right",
@@ -216,7 +216,7 @@ export const PLAYER_DATA: Record<
 		gear: { name: string; type: string; link: string }[];
 	}
 > = {
-	federer: {
+	"roger-federer": {
 		name: "Roger Federer",
 		videos: [
 			{
@@ -286,7 +286,7 @@ export const PLAYER_DATA: Record<
 			{ name: "Yonex Power Cushion Eclipsion", type: "Shoes", link: "#" },
 		],
 	},
-	nadal: {
+	"rafael-nadal": {
 		name: "Rafael Nadal",
 		videos: [
 			{ id: "r4z1jd6inI4", title: "Nadal Serve — Court Level", shotType: "Serve", variant: ["Pinpoint"] },
@@ -312,7 +312,7 @@ export const PLAYER_DATA: Record<
 			{ name: "Yonex Power Cushion Eclipsion", type: "Shoes", link: "#" },
 		],
 	},
-	swilliams: {
+	"serena-williams": {
 		name: "Serena Williams",
 		videos: [
 			{
@@ -367,7 +367,7 @@ export const PLAYER_DATA: Record<
 			{ name: "Yonex Power Cushion Eclipsion", type: "Shoes", link: "#" },
 		],
 	},
-	wawrinka: {
+	"stan-wawrinka": {
 		name: "Stan Wawrinka",
 		videos: [
 			{

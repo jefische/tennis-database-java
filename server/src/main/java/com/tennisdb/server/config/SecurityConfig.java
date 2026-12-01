@@ -42,6 +42,7 @@ public class SecurityConfig {
                 // Public API endpoints
                 .requestMatchers(HttpMethod.GET, "/videos/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/videosAI").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/players", "/api/players/*", "/api/shots").permitAll()
                 .requestMatchers("/auth/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/contact").permitAll()
                 // Protected endpoints — require authentication
