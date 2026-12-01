@@ -9,6 +9,7 @@ CREATE TABLE players (
     serve       VARCHAR(20) CHECK (serve IN ('platform','pinpoint')),
     forehand    VARCHAR(20) CHECK (forehand IN ('continental','eastern','semi-western','western')),
     backhand    VARCHAR(20) CHECK (backhand IN ('one-handed','two-handed')),
+    tour        VARCHAR(3) CHECK (tour IN ('ATP', 'WTA')),
     image_id    VARCHAR(255),
     career_status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (career_status IN ('active','injured','retired')),
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -23,6 +24,7 @@ CREATE TABLE shots (
     variant      VARCHAR(50),
     youtube_id   VARCHAR(50) NOT NULL,
     video_speed  VARCHAR(20),
+    sort_order   INT,
     status       VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active','inactive')),
     created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );

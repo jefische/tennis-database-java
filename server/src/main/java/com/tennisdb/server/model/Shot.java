@@ -46,6 +46,9 @@ public class Shot {
     @Column(name = "video_speed")
     private String videoSpeed;
 
+    @Column(name = "sort_order")
+    private Integer sortOrder; // lowest = hero clip for its player + type; NULL sorts last
+
     private String status = "active"; // Hibernate sends NULL otherwise, bypassing the DB default
 
     @Column(name = "created_at", insertable = false, updatable = false)

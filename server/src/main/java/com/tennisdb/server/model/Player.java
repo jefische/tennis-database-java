@@ -39,6 +39,7 @@ public class Player {
     private String serve;
     private String forehand;
     private String backhand;
+    private String tour;
 
     @Column(name = "image_id")
     private String imageId;
