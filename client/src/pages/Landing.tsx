@@ -15,6 +15,13 @@ const MOOD_LABELS: Record<string, string> = {
 	classic: "Classics",
 };
 
+const FOOTER_LINKS = [
+	{ name: "Home", href: "/home" },
+	{ name: "Full Match Archive", href: "/archive" },
+	{ name: "Player Shots", href: "/players" },
+	{ name: "FAQ", href: "/faq" },
+];
+
 export default function Landing() {
 	const { matches, loading } = useArchiveMatches();
 	const dispatchFilter = useStore((s) => s.dispatchFilter);
@@ -151,8 +158,25 @@ export default function Landing() {
 				</section>
 			)}
 
-			<footer className="py-10 text-center text-sm text-white/40">
-				Prototype · <Link to="/" className="underline hover:text-white">current landing page</Link>
+			<footer className="border-t border-white/10 py-10 text-sm text-white/40">
+				<div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 text-center">
+					<nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+						{FOOTER_LINKS.map(({ name, href }) => (
+							<Link key={href} to={href} className="transition-colors hover:text-white">
+								{name}
+							</Link>
+						))}
+					</nav>
+					<p>
+						Know a match we&apos;re missing?{" "}
+						<Link to="/faq#suggest" className="underline transition-colors hover:text-white">
+							Suggest a video
+						</Link>
+					</p>
+					<p className="text-xs text-white/30">
+						Matches are embedded from YouTube and belong to their respective owners.
+					</p>
+				</div>
 			</footer>
 		</div>
 	);

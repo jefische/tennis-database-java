@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -47,6 +48,17 @@ export default function FAQ() {
 	const [name, setName] = useState("");
 	const [email, setEmail] = useState("");
 	const [question, setQuestion] = useState("");
+	const formRef = useRef<HTMLDivElement>(null);
+	const questionRef = useRef<HTMLTextAreaElement>(null);
+	const { hash } = useLocation();
+
+	// /faq#suggest (e.g. the landing page footer) jumps straight to the form.
+	// The page scrolls inside its own container, so the browser's native hash scroll doesn't apply.
+	useEffect(() => {
+		if (hash !== "#suggest") return;
+		formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+		questionRef.current?.focus({ preventScroll: true });
+	}, [hash]);
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
@@ -110,7 +122,11 @@ export default function FAQ() {
 				</div>
 
 				{/* Submit a Question Form */}
-				<div className="rounded-lg border border-border bg-card p-6 sm:p-8 shadow-sm mb-12">
+				<div
+					id="suggest"
+					ref={formRef}
+					className="scroll-mt-6 rounded-lg border border-border bg-card p-6 sm:p-8 shadow-sm mb-12"
+				>
 					<h2 className="text-xl font-semibold text-card-foreground mb-1">
 						Ask a Question or Provide Feedback
 					</h2>
@@ -153,6 +169,7 @@ export default function FAQ() {
 							</Label>
 							<textarea
 								id="faq-question"
+								ref={questionRef}
 								rows={4}
 								placeholder="What would you like to know?"
 								value={question}
