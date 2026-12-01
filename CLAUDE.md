@@ -9,7 +9,7 @@ Tennis Database is a full-stack web application for managing a video archive of 
 **Stack:**
 - Frontend: React 19 + TypeScript + Vite + Tailwind CSS 4
 - Backend: Java 21 + Spring Boot 3.5.5 + Spring Data JPA
-- Database: MySQL (Aiven) for production, H2 in-memory for development
+- Database: PostgreSQL (Aiven) for production, local Docker PostgreSQL for development; schema managed by Flyway
 - Build: Maven (backend), npm (frontend)
 
 ## Development Commands
@@ -52,7 +52,7 @@ com.tennisdb.server/
 - **Video Entity**: Uses Lombok annotations (@Data, @AllArgsConstructor, @NoArgsConstructor). The `year` field is mapped to `video_year` column (H2 reserved keyword workaround). The `youtubeId` field is unique and used as the business key for lookups.
 - **VideoRepository**: Custom query method `findByYoutubeId(String id)` for lookups by YouTube ID.
 - **API Pattern**: All mutations (POST, PUT, DELETE) return the complete updated list of videos to the client for immediate UI updates.
-- **Environment Profiles**: Uses Spring profiles (`development`, `production`) controlled by `SPRING_PROFILES_ACTIVE` env var. Development uses MySQL (Aiven), production also uses MySQL (Aiven).
+- **Environment Profiles**: Uses Spring profiles (`development`, `production`) controlled by `SPRING_PROFILES_ACTIVE` env var. Development uses a local Docker PostgreSQL, production uses PostgreSQL (Aiven).
 
 ### Frontend Structure (React)
 
@@ -99,10 +99,10 @@ Base URL: `http://localhost:8080`
 ## Configuration Notes
 
 ### Database Configuration
-- **Development**: MySQL via Aiven (configured in `application-development.properties`)
-- **Production**: MySQL via Aiven (configured in `application-production.properties`)
-- Both profiles require environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
-- H2 in-memory database configuration is commented out but available in `application.properties`
+- **Development**: local Docker PostgreSQL at `localhost:5432/tennis` (configured in `application-development.properties`; Aiven settings are commented out there)
+- **Production**: PostgreSQL via Aiven (configured in `application-production.properties`), requires environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
+- **Migrations**: Flyway, scripts in `server/src/main/resources/db/migration/` (`V<n>__name.sql`, PostgreSQL syntax). The development profile sets `spring.flyway.target` to stop at a given version. Never edit a migration that has already run against a shared database; add a new version instead.
+- MySQL and H2 configuration is commented out but still present in the properties files
 - Naming strategy set to `PhysicalNamingStrategyStandardImpl` to preserve camelCase column names
 
 ### Environment Variables
